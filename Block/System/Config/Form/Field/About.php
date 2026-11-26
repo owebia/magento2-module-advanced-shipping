@@ -10,20 +10,6 @@ namespace Owebia\AdvancedShipping\Block\System\Config\Form\Field;
 class About extends \Owebia\SharedPhpConfig\Block\System\Config\Form\Field\AbstractField
 {
     /**
-     * Constructor
-     *
-     * @param \Magento\Backend\Block\Template\Context $context
-     * @param \Magento\Framework\Module\PackageInfoFactory $packageInfoFactory
-     */
-    public function __construct(
-        \Magento\Backend\Block\Template\Context $context,
-        \Magento\Framework\Module\PackageInfoFactory $packageInfoFactory
-    ) {
-        parent::__construct($context);
-        $this->packageInfo = $packageInfoFactory->create();
-    }
-        
-    /**
      * Retrieve element HTML markup
      *
      * @param \Magento\Framework\Data\Form\Element\AbstractElement $element
