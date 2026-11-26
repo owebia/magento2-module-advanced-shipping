@@ -295,7 +295,7 @@ class Carrier extends AbstractCarrier implements CarrierInterface
         return $this->trackFactory->create()
             ->append(
                 $this->trackStatusFactory->create()
-                    ->setCarrier(self::CODE)
+                    ->setCarrier($this->_code)
                     ->setCarrierTitle($this->getConfigData('title'))
                     ->setTracking($tracking)
                     ->setUrl(
