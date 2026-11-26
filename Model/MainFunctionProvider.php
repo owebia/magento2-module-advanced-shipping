@@ -122,12 +122,13 @@ class MainFunctionProvider implements FunctionProviderInterface, RequiresParserC
     }
 
     /**
-     * @param callable|string|bool $filter
+     * @param \Closure|string|bool $filter
      * @return MethodCollection
      */
     public function getMethods($filter = false): MethodCollection
     {
-        if (is_callable($filter)) {
+        // Only an anonymous function is called, a string is a method code
+        if ($filter instanceof \Closure) {
             $filterFn = $filter;
         } elseif (is_string($filter)) {
             $codePattern = $filter;
