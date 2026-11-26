@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Owebia\AdvancedShipping\Model\Config\Source;
 
-class RequiredFields implements \Magento\Framework\Option\ArrayInterface
+class RequiredFields implements \Magento\Framework\Data\OptionSourceInterface
 {
     /**
      * Options getter
