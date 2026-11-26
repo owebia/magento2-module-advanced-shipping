@@ -965,36 +965,39 @@ span.breadcrumb > .breadcrumb-item.m2-menu{background:#373330;color:#f7f3eb}
                         <li>
                             <code class="php inline@medium">
                                 _country (
-                                <br class="hide@medium" data-spaces="2">string $country_id1
-                                <br class="hide@medium" data-spaces="2">[, string $... ]
+                                <br class="hide@medium" data-spaces="2">string|array $country_id1
+                                <br class="hide@medium" data-spaces="2">[, string|array $... ]
                                 <br class="hide@medium" data-spaces="2">) : bool
                             </code>
                             <p>
                                 Returns true if the destination country matches one of the given country IDs,
+                                given one by one or in a list (<code class="php">_country(['FR', 'BE'])</code>, or a list kept in a variable),
                                 <a href="#ex:destination" class="fn_addon">see examples</a>
                             </p>
                         </li>
                         <li>
                             <code class="php inline@medium">
                                 _postcode (
-                                <br class="hide@medium" data-spaces="2">string $postcode_or_pattern1
-                                <br class="hide@medium" data-spaces="2">[, mixed $... ]
+                                <br class="hide@medium" data-spaces="2">string|array $postcode_or_pattern1
+                                <br class="hide@medium" data-spaces="2">[, string|array $... ]
                                 <br class="hide@medium" data-spaces="2">) : bool
                             </code>
                             <p>
                                 Returns true if the destination postcode matches one of the given postcodes or regular expression patterns,
+                                given one by one or in a list (<code class="php">_postcode(['/^69/', '/^75/'])</code>, or a list kept in a variable),
                                 <a href="#ex:destination" class="fn_addon">see examples</a>
                             </p>
                         </li>
                         <li>
                             <code class="php inline@medium">
                                 _customerGroup (
-                                <br class="hide@medium" data-spaces="2">mixed $customer_group_id_or_name1
-                                <br class="hide@medium" data-spaces="2">[, mixed $... ]
+                                <br class="hide@medium" data-spaces="2">int|string|array $customer_group_id_or_name1
+                                <br class="hide@medium" data-spaces="2">[, int|string|array $... ]
                                 <br class="hide@medium" data-spaces="2">) : bool
                             </code>
                             <p>
                                 Returns true if the customer group matches one of the given ids or names,
+                                given one by one or in a list (<code class="php">_customerGroup(['Retailer', 'Wholesale'])</code>, or a list kept in a variable),
                                 <a href="#ex:customer_groups" class="fn_addon">see examples</a>
                             </p>
                         </li>

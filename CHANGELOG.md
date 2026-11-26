@@ -3,6 +3,9 @@
 
 Module: `owebia/magento2-module-advanced-shipping`
 
+### 6.1.7-wip (Nov 26, 2026)
+- doc (admin help): `_country()`, `_postcode()`, `_customerGroup()` take a list too (Functions add-on)
+
 ### 6.1.6 (Nov 26, 2026)
 - 🔒 security (admin): `getMethods()` takes only an anonymous function as filter
 - 👉 upgrade: a callback must be an anonymous function or an allowed function name, check `getMethods()` filters and `array_map()`/`array_filter()` callbacks
