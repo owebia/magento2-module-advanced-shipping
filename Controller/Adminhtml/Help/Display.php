@@ -17,32 +17,44 @@ class Display extends \Magento\Backend\App\Action
     protected $resultRawFactory;
 
     /**
+     * @var \Magento\Framework\Module\Dir\Reader
+     */
+    private \Magento\Framework\Module\Dir\Reader $moduleDirReader;
+
+    /**
+     * @var Filesystem
+     */
+    private Filesystem $filesystem;
+
+    /**
      * @param \Magento\Backend\App\Action\Context $context
      * @param \Magento\Framework\Controller\Result\RawFactory $resultRawFactory
+     * @param \Magento\Framework\Module\Dir\Reader $moduleDirReader
+     * @param Filesystem $filesystem
      */
     public function __construct(
         \Magento\Backend\App\Action\Context $context,
-        \Magento\Framework\Controller\Result\RawFactory $resultRawFactory
+        \Magento\Framework\Controller\Result\RawFactory $resultRawFactory,
+        \Magento\Framework\Module\Dir\Reader $moduleDirReader,
+        Filesystem $filesystem
     ) {
         parent::__construct($context);
         $this->resultRawFactory = $resultRawFactory;
+        $this->moduleDirReader = $moduleDirReader;
+        $this->filesystem = $filesystem;
     }
 
     /**
-     * @return \Magento\Backend\Model\View\Result\Redirect
+     * @return \Magento\Framework\Controller\Result\Raw
      */
     public function execute()
     {
-        /** @var \Magento\Framework\Module\Dir\Reader $reader */
-        $reader = $this->_objectManager->get(\Magento\Framework\Module\Dir\Reader::class);
-        $viewDir = $reader->getModuleDir(
+        $viewDir = $this->moduleDirReader->getModuleDir(
             \Magento\Framework\Module\Dir::MODULE_VIEW_DIR,
             'Owebia_AdvancedShipping'
         );
 
-        /** @var Filesystem $filesystem */
-        $filesystem = $this->_objectManager->get(Filesystem::class);
-        $readInterface = $filesystem->getDirectoryReadByPath($viewDir);
+        $readInterface = $this->filesystem->getDirectoryReadByPath($viewDir);
         $docRelativePath = $readInterface->getRelativePath($viewDir . '/doc_en_US.html');
 
         return $this->resultRawFactory->create()
