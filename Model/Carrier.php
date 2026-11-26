@@ -109,6 +109,22 @@ class Carrier extends AbstractCarrier implements CarrierInterface
     }
 
     /**
+     * Carrier code given by the carrier factory: one class serves several codes (owsh1, owsh2…), the extra ones
+     * declared in the configuration by Unlimited Carriers
+     *
+     * @param mixed $value
+     * @return $this
+     */
+    public function setId($value)
+    {
+        $codePrefix = preg_replace('/[0-9]+$/', '', static::CODE);
+        if (is_string($value) && preg_match('/^' . preg_quote($codePrefix, '/') . '[0-9]*$/', $value)) {
+            $this->_code = $value;
+        }
+        return parent::setId($value);
+    }
+
+    /**
      *
      * @param RateRequest $request
      * @return bool
