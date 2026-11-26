@@ -80,12 +80,12 @@ class Method extends AbstractWrapper implements MethodInterface
     }
 
     /**
-     * @return string
+     * @return string|null
      */
     public function getTitle(): ?string
     {
-        $value = $this->data->getData('title');
-        return isset($value) ? (string)$value : true;
+        $value = $this->data['title'] ?? null;
+        return isset($value) ? (string)$value : null;
     }
 
     /**
@@ -102,7 +102,7 @@ class Method extends AbstractWrapper implements MethodInterface
      */
     public function getEnabled(): bool
     {
-        $value = $this->data->getData('enabled');
+        $value = $this->data['enabled'] ?? null;
         return isset($value) ? (bool)$value : true;
     }
 
@@ -120,7 +120,7 @@ class Method extends AbstractWrapper implements MethodInterface
      */
     public function getPrice(): ?float
     {
-        $value = $this->data->getData('price');
+        $value = $this->data['price'] ?? null;
         return isset($value) ? (float)$value : null;
     }
 
@@ -138,7 +138,7 @@ class Method extends AbstractWrapper implements MethodInterface
      */
     public function getDescription(): ?string
     {
-        $value = $this->data->getData('description');
+        $value = $this->data['description'] ?? null;
         return isset($value) ? (string)$value : null;
     }
 }
