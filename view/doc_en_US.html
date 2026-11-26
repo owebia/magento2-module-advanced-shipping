@@ -346,8 +346,19 @@ span.breadcrumb > .breadcrumb-item.m2-menu{background:#373330;color:#f7f3eb}
 
             <ul class="doc-list">
                 <li>
-                    <strong>July, 2026 (version 6.1.5)</strong>
-                    <p>No change in the configuration syntax since version 2.8.0.</p>
+                    <strong>November, 2026 (version 6.1.6)</strong>
+                    <ul>
+                        <li><strong>security</strong>: a callback (<code>array_map</code>, <code>array_filter</code>,
+                            <code>getMethods()</code>…) is an <a href="#tips:anonymous_fn">anonymous function</a> or the
+                            name of an allowed function, never any PHP function: a configuration using another callback
+                            must be updated</li>
+                        <li><strong>security</strong>: on Magento objects, only getters (<code>get*</code>, <code>is*</code>,
+                            <code>has*</code>), no database access (<code>save()</code>…)</li>
+                        <li><strong>security</strong>: a statement in error is skipped and logged, the customer no longer
+                            sees its details (<a href="#tips:errors">see Errors in the Configuration</a>)</li>
+                        <li>support strings with variables: <code class=php>"Delivery in $days days"</code>,
+                            <code class=php>"{$item-&gt;sku}"</code></li>
+                    </ul>
                 </li>
                 <li>
                     <strong>March, 2020 (version 2.8.0)</strong>
@@ -428,7 +439,7 @@ span.breadcrumb > .breadcrumb-item.m2-menu{background:#373330;color:#f7f3eb}
                 </ul>
                 <pre>
                     # You must be in Magento root directory
-                    composer require owebia/magento2-module-advanced-shipping:^6.1.5
+                    composer require owebia/magento2-module-advanced-shipping:^6.1.6
                     php bin/magento cache:clean
                     php bin/magento module:enable Owebia_SharedPhpConfig Owebia_AdvancedShipping
                     php bin/magento setup:upgrade
@@ -596,9 +607,7 @@ span.breadcrumb > .breadcrumb-item.m2-menu{background:#373330;color:#f7f3eb}
                     </p>
                     <ul>
                         <li><code class=php>$quote-&gt;subtotal</code>: subtotal (excluding tax)</li>
-                        <li><code class="php red">$quote-&gt;subtotal_with_discount</code>: subtotal (excluding tax) with discount
-                            (<a href="#issues:quote:subtotal_with_discount" class=issue>known issues #6</a>,
-                            <span class="red">use <code class="php red">$quote-&gt;getShippingAddress()-&gt;subtotal_with_discount</code> instead</span>)</li>
+                        <li><code class=php>$quote-&gt;subtotal_with_discount</code>: subtotal (excluding tax) with discount</li>
                         <li><code class="php red">$quote-&gt;grand_total</code>: total (including tax) with discount
                             (<a href="#issues:quote:grand_total" class=issue>known issues #3</a>, <strong class="red">you should avoid using this value</strong>)</li>
                         <li><code class=php>$quote-&gt;base_subtotal</code>: subtotal (excluding tax) in base currency</li>
@@ -617,11 +626,11 @@ span.breadcrumb > .breadcrumb-item.m2-menu{background:#373330;color:#f7f3eb}
                         <li><code class=php>$customer_group-&gt;*</code>: property of the customer group (e.g. <code class=php>$customer_group-&gt;tax_class_id</code>)</li>
                     </ul>
 
-                    <p id="ref:var:customer">The <strong>customer</strong> (<code class=php>\Magento\Customer\Model\Customer</code>):</p>
+                    <p id="ref:var:customer">The <strong>customer</strong> of the quote (<code class=php>\Magento\Customer\Api\Data\CustomerInterface</code>); for a guest, every value is <code class=php>null</code>:</p>
                     <ul>
-                        <li><code class=php>$customer-&gt;id</code>: alias of <code class=php>$customer-&gt;entity_id</code></li>
+                        <li><code class=php>$customer-&gt;id</code>: ID of the customer</li>
                         <li><code class=php>$customer-&gt;*</code>: attribute of the customer (e.g. email, lastname, firstname, group_id…)</li>
-                        <li><code class=php>$customer-&gt;getCustomAttribute('my_custom_attribute')-&gt;value</code>: custom attribute of the customer (where 'my_custom_attribute' should be replaced by custom attribute's code)</li>
+                        <li><code class=php>$customer-&gt;my_custom_attribute</code>: custom attribute of the customer (where 'my_custom_attribute' should be replaced by custom attribute's code), <code class=php>null</code> when not filled</li>
                     </ul>
 
                     <p id="ref:var:customvar">Custom <strong>variables</strong> (<code class=php>\Magento\Variable\Model\Variable</code>, <a href="#ex:customvar">examples</a>):</p>
@@ -992,36 +1001,36 @@ span.breadcrumb > .breadcrumb-item.m2-menu{background:#373330;color:#f7f3eb}
                         <li>
                             <code class="php inline@medium">
                                 _sum (
-                                <br class="hide@medium" data-spaces="2">mixed $value1
-                                <br class="hide@medium" data-spaces="2">[, mixed $... ]
-                                <br class="hide@medium" data-spaces="2">) : mixed
+                                <br class="hide@medium" data-spaces="2">callable|string $callback_or_attribute
+                                <br class="hide@medium" data-spaces="2">) : int|float
                             </code>
                             <p>
-                                Returns the sum of the given values,
+                                Returns the sum, over all cart items, of the value returned by the callback,
+                                or of the given product attribute (not multiplied by the quantity),
                                 <a href="#ex:sum" class="fn_addon">see examples</a>
                             </p>
                         </li>
                         <li>
                             <code class="php inline@medium">
                                 _min (
-                                <br class="hide@medium" data-spaces="2">mixed $value1
-                                <br class="hide@medium" data-spaces="2">[, mixed $... ]
+                                <br class="hide@medium" data-spaces="2">callable|string $callback_or_attribute
                                 <br class="hide@medium" data-spaces="2">) : mixed
                             </code>
                             <p>
-                                Returns the minimum of the given values,
+                                Returns the minimum, over all cart items, of the value returned by the callback,
+                                or of the given product attribute (not multiplied by the quantity),
                                 <a href="#ex:minmax" class="fn_addon">see examples</a>
                             </p>
                         </li>
                         <li>
                             <code class="php inline@medium">
                                 _max (
-                                <br class="hide@medium" data-spaces="2">mixed $value1
-                                <br class="hide@medium" data-spaces="2">[, mixed $... ]
+                                <br class="hide@medium" data-spaces="2">callable|string $callback_or_attribute
                                 <br class="hide@medium" data-spaces="2">) : mixed
                             </code>
                             <p>
-                                Returns the maximum of the given values,
+                                Returns the maximum, over all cart items, of the value returned by the callback,
+                                or of the given product attribute (not multiplied by the quantity),
                                 <a href="#ex:minmax" class="fn_addon">see examples</a>
                             </p>
                         </li>
@@ -1066,12 +1075,14 @@ span.breadcrumb > .breadcrumb-item.m2-menu{background:#373330;color:#f7f3eb}
                             <code class="php inline@medium">
                                 _table (
                                 <br class="hide@medium" data-spaces="2">array $table
-                                <br class="hide@medium" data-spaces="2">[, string $attribute_name = 'package_weight'
+                                <br class="hide@medium" data-spaces="2">[, string $variable_name = 'package_weight'
                                 <br class="hide@medium" data-spaces="2">[, bool $include_upper_limit = true ]]
                                 <br class="hide@medium" data-spaces="2">) : mixed
                             </code>
                             <p>
-                                Returns true if the item belongs to all given categories,
+                                Returns the value of the first row <code>[limit, value]</code> whose limit is greater than or equal to
+                                (strictly greater than if <code>$include_upper_limit</code> is false) the request variable
+                                <code>$variable_name</code>; <code>'*'</code> matches any value; returns null if no row matches,
                                 <a href="#ex:fn:__table" class="fn_addon">see examples</a>
                             </p>
                         </li>
@@ -1730,7 +1741,7 @@ span.breadcrumb > .breadcrumb-item.m2-menu{background:#373330;color:#f7f3eb}
                     <p>In the following example, <code>my_custom_attribute</code> is a custom customer attribute created by a custom extension.</p>
                     <script type="doc/example">
                         /* Example */
-                        if ($customer->getCustomAttribute('my_custom_attribute')->value == 5) {
+                        if ($customer->my_custom_attribute == 5) {
                             addMethod('__auto__', [
                                 'title'      => "Display shipping method only for customers having 'my_custom_attribute' set to 5",
                                 'price'      => 0,
@@ -1881,6 +1892,25 @@ span.breadcrumb > .breadcrumb-item.m2-menu{background:#373330;color:#f7f3eb}
                 </script>
             </article>
 
+            <article id="tips:errors">
+                <h3>Errors in the Configuration</h3>
+
+                <p>
+                    A statement in error (a division by zero, an undefined index, a refused function…) is skipped,
+                    the next ones are evaluated. The customer only sees « Error in the shipping configuration »,
+                    the details go to <code>var/log/exception.log</code>.
+                </p>
+                <p class="doc-warning">
+                    Magento removes the whole carrier from the checkout as soon as one statement is in error, unless
+                    « Show Method if Not Applicable » is set to Yes: then the valid methods are shown, with one error
+                    line per statement in error.
+                </p>
+                <p>
+                    To find the statement, enable « Debug » and open the debug log (icon next to the configuration
+                    editor): each statement has its line, the ones in error in red with their message.
+                </p>
+            </article>
+
         </section>
 
         <section id="issues">
@@ -1963,16 +1993,6 @@ span.breadcrumb > .breadcrumb-item.m2-menu{background:#373330;color:#f7f3eb}
                         'price'       => 10,
                     ]);
                 </script>
-            </article>
-
-            <article id="issues:quote:subtotal_with_discount">
-                <h3>Issue #6: Quote Subtotal With Discount</h3>
-
-                <p class="doc-warning">
-                    <code class="php">$quote-&gt;subtotal_with_discount</code> value may be inconsistent
-                    (see <a href="https://github.com/owebia/magento2-module-advanced-shipping/issues/114">Issue #114: Inconsistent subtotal_with_discount value</a>).<br>
-                    You can use <code class="php">$quote->getShippingAddress()-&gt;subtotal_with_discount</code> instead.
-                </p>
             </article>
 
         </section>
