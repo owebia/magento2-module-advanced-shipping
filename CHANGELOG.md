@@ -3,9 +3,9 @@
 
 Module: `owebia/magento2-module-advanced-shipping`
 
-### 6.1.7-wip (Nov 26, 2026)
+### 6.1.7 (Nov 27, 2026)
 - doc (admin help): `_country()`, `_postcode()`, `_customerGroup()` take a list too (Functions add-on)
-- chore: replace deprecated Magento calls in the help controller (object manager)
+- chore: replace deprecated Magento calls
 
 ### 6.1.6 (Nov 26, 2026)
 - 🔒 security (admin): `getMethods()` takes only an anonymous function as filter

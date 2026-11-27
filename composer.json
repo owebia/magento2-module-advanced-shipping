@@ -5,7 +5,7 @@
         "owebia/magento2-module-shared-php-config": "^6.1.7"
     },
     "type": "magento2-module",
-    "version": "6.1.6",
+    "version": "6.1.7",
     "license": [
         "proprietary"
     ],
