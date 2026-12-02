@@ -2,6 +2,7 @@
     "name": "owebia/magento2-module-advanced-shipping",
     "description": "N/A",
     "require": {
+        "php": "^8.2 || ^8.3 || ^8.4 || ^8.5",
         "owebia/magento2-module-shared-php-config": "^6.1.8"
     },
     "type": "magento2-module",

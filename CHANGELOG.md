@@ -3,6 +3,9 @@
 
 Module: `owebia/magento2-module-advanced-shipping`
 
+### 6.2.0-wip (Dec 2, 2026)
+- ⚠️ breaking: requires PHP 8.2 or later (Magento 2.4.7+)
+
 ### 6.1.7 (Nov 27, 2026)
 - doc (admin help): `_country()`, `_postcode()`, `_customerGroup()` take a list too (Functions add-on)
 - chore: replace deprecated Magento calls
